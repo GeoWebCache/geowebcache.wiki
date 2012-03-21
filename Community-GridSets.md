@@ -1,0 +1,1 @@
+This is a new space where to collect community contributed official or semi-official GridSets (a.k.a TileMatrixSet, cache schema, etc) definitions to share and for future inclusion in GWC as embedded gridset definitions (once we make its configuration more modular, like in loading each one out of a separate file from a "gridsets" directory)
