@@ -21,6 +21,16 @@ In order to have a pluggable system with multiple implementations the following 
 * have a `gwc-diskquota-jdbc` module with the code common to all relationa database oriented implementations  of the disk quota subsystem
 * have a `gwc-diskquota-oracle` and a `gwc-diskquota-postgres` couple of modules providing the specific implementation details for the Oracle and PostgreSQL databases respectively
 
+## Implementation
+
+The JDBC database based disk quota system will follow the core/dialect pattern already successfully used in GeoTools JDBC data stores, where a core module provides all the core functionality while the database specific code (if any) is contained in a `Dialect` class hierarchy, with one subclass per target database.
+
+The core module will be implemented around [[Spring JDBCTemplate|http://static.springsource.org/spring/docs/3.0.x/api/org/springframework/jdbc/core/JdbcTemplate.html]] and will be powered by a user provided `DataSource` to allow users to use a simple local connection pool or rely on the connection pooling abilities of the web container.
+
+The jury on the usage of prepared statements is still out, the queries used by the disk quota subsystem seem to read small amounts of data, as such they seem to be a good fit for the case.
+
+In case the target database is empty the code will automatically populate the necessary tables, relying on the dialect classes to setup the best possible index layout.
+
 ## Backward compatibility
 
 The default GWC implementation will keep on using the BDB embedded solution, posing no backwards compatibility changes.
