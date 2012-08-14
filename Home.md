@@ -1,3 +1,5 @@
 Welcome to the geowebcache wiki!
 
-New proposals will soon be linked from here
+## Proposals
+
+# 1 - [JDBC based Disk quota](Clustering-improvements:-disk-quota)
