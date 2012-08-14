@@ -27,13 +27,11 @@ The JDBC database based disk quota system will follow the core/dialect pattern a
 
 The core module will be implemented around [[Spring JDBCTemplate|http://static.springsource.org/spring/docs/3.0.x/api/org/springframework/jdbc/core/JdbcTemplate.html]] and will be powered by a user provided `DataSource` to allow users to use a simple local connection pool or rely on the connection pooling abilities of the web container.
 
-The jury on the usage of prepared statements is still out, the queries used by the disk quota subsystem seem to read small amounts of data, as such they seem to be a good fit for the case.
+The implementation will use prepared statements heavily, as the disk quota upper level tends to send a lot of small update requests for specific pages and we need to save network/parsing/planning time on each of these requests. The upper levels are already queuing the changes so that they happen either on every 1000 changes or every 2 seconds, this means the storage subsystem is relived from having to deal with load control heuristics.
 
 In case the target database is empty the code will automatically populate the necessary tables, relying on the dialect classes to setup the best possible index layout.
 
 ## Backward compatibility
 
 The default GWC implementation will keep on using the BDB embedded solution, posing no backwards compatibility changes.
-Systems willing to use the JDBC database back-ends will have to start using them from the beginning, eventually re-seeding the tile caches.
-
-_Alternatively here we could have a startup procedure recognizing the database is empty, and computing all the quota pages on startup by querying the `StorageBroker`. Not clear if the `StorageBroker` provides enough information to do so_
+Systems with a pre-existing cache moving from BDB to JDBC will be transparently migrated to the new storage by a background thread that will load information from the tiles on disk (that is, no direct migration of the statistics from BDD to JDBC).
