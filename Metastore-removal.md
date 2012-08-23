@@ -72,4 +72,25 @@ The tile locking performed by the metastore serves two purposes:
 
 The first is considered to be a non issue, the percentage of tiles that actually get computed in parallel by different GWC is minimal since:
 * users normally access different parts of the map, and when they don't conflicts arise only when the missing tiles are being computed, so there is little effective duplication of work
-* seeds have the potential to duplicate a lot, but two instances of GWC never seed the same layer at the same time, at the time of writing they would not be able to share the workload, in case we evolve GWC in that direction we'll also make sure to orchestrate the various insances
+* seeds have the potential to duplicate a lot, but two instances of GWC never seed the same layer at the same time, at the time of writing they would not be able to share the workload, in case we evolve GWC in that direction we'll also make sure to orchestrate the various insances so that they don't do overlapping work.
+
+The remaining issue is file locking. This will be addressed as follows:
+* tiles will be written on disk in a work area, the name of the file will be a UUID (.format)
+* once the file is written it will be renamed into the target location, this operation is atomic on various filesystems so it will either succeed or fail. A rename does not alter the file contents, only the directory ones, so the file won't be corrupted in case of collision (all network filesystems should prevent directory entry corruptions against concurrent access)
+
+### Tile expiry
+
+At the time of writing the tile creation time, which should coincide with the time the request to the backend drawing the tile is done, is stored in the metastore.
+Java allows to modify the last modification time of a file, tests over Linux and Windows filesystems show it's possible to set the last modification time of a file to whatever value, even a value earlier than the creation time (which not all file systems handle), thus allowing us to use the last modification time as the time marker used for expiry
+
+## Upgrading
+
+Upgrading a GWC using the previous metastore to the new storage broker requires the following steps:
+* access to the metastore to get all tiles creation time, setting it on the file system as the last modification time
+* access to the metastore to fetch all associations between parameter ids and parameter values, and migration of the directory structure to the SHA1 based approach
+
+The above can be done at the first startup, with the elimination of the metastore at the very end of the conversion progress (attention will be taken to make sure the migration can be restarted in the middle in case of malfunctionings of any kind).
+
+In case the metastore was not available the directory structure will not need any change, and will be used as is.
+
+The disk quota mechanism poses problems in that the parameter ids are going to change from a long to a string, the current plan is to drop the eventual old JE database and start anew, modifing the disk quota mechanism to use the string based parameter ids as opposed to the numeric based ones 
