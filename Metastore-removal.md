@@ -63,3 +63,13 @@ It is assumed that this will perform nicely because:
 * the SHA1 computation is fast
 * the cache will save significant amounts of disk access
 * the SHA1 algorithm offsers in any case a very good collision prevention (1 / 2^51)
+
+### Tile locking
+
+The tile locking performed by the metastore serves two purposes:
+* avoids two instances of GWC to compute the same missing tile
+* avoids issues with two GWC instances writing on the same target file
+
+The first is considered to be a non issue, the percentage of tiles that actually get computed in parallel by different GWC is minimal since:
+* users normally access different parts of the map, and when they don't conflicts arise only when the missing tiles are being computed, so there is little effective duplication of work
+* seeds have the potential to duplicate a lot, but two instances of GWC never seed the same layer at the same time, at the time of writing they would not be able to share the workload, in case we evolve GWC in that direction we'll also make sure to orchestrate the various insances
