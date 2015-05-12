@@ -32,8 +32,13 @@ With this in place, the only missing piece to glue everything together is `TileL
 
 ## Changes
 
+Add `getBlobStoreId():String` method to `TileLayer`, allow it to return `null`, meaning its tiles are handled by the default blob store.
 ````
-test code
+/**
+ * @return the identifier for the blob store that manages this layer tiles,
+ *         or {@code null} if the default blob store shall be used
+ */
+public String getBlobStoreId();
 ````
 
 
