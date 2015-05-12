@@ -284,4 +284,12 @@ This will be accomplished once this proposal is accepted.
 
 ## ArcGISCacheLayer
 
-`ArcGISCacheLayer` is the Frankenstein's monster of `TileLayer`s.
+`ArcGISCacheLayer` is the Frankenstein's monster of `TileLayer`s. A `TileLayer` is supposed to be responsible of fetching tile images from a backend source like a WMS, leaving the actual storage to the `BlobStore` by means of `ConveyorTile.retrieve()` (although for historical reasons it also a configuration object itself besides a business logic object and cares about orthogonal concerns such as checking cache availability and expiration rules, but that's another story).
+
+Instead, `ArcGISCacheLayer` bypasses the blob store and accesses the the tiles on disk directly at `getTile(final ConveyorTile tile)`, and doesn't support seeding.
+
+Although outside the scope of this proposal, it'd be good to think in the future of creating an `BlobStore` specialized in reading and writing from and to an ArcGIS cache, hence decoupling the tile origin from the storage, meaning we could save tiles obtained from WMS or GeoServer to an arcgis cache instead of it having to be pre-generated in ArcGIS Server and served read-only by GWC.
+
+
+
+
