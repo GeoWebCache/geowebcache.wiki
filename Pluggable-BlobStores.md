@@ -274,7 +274,14 @@ The proposal is to move this configuartion setting back to `FileBlobStoreConfig`
 
 ## Configuration UI
 
+Manual configuration of `geowebcache.xml` (i.e. GWC stand alone version) is straightforward.
+The `GeoServer`'s GWC plugin should be updated with the ability to:
+* configure several blob stores;
+* define which store is the default one;
+* define the blob store on a per `GeoServerTileLayer` basis;
+
+This will be accomplished once this proposal is accepted.
 
 ## ArcGISCacheLayer
 
-
+`ArcGISCacheLayer` is the Frankenstein's monster of `TileLayer`s.
