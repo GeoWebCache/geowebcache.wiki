@@ -266,12 +266,15 @@ Declare the needed changes in `geowebcache.xsd`:
 ## Additional considerations
 
 ## DiskQuota "disk block size"
+Ability to have multiple caches on different file systems, and different backend storage mechanisms, reveals a design flow in the `disk-quota` module. It assumes there's only one cache and its file based, and hence `DiskQuotaConfig` has a `diskBlockSize` integer setting used to pad the size of each tile to a whole file system block size. 
 
+This would rather be the responsibility of the "backend" (`FileBlobStore`), and let `disk-quota` blob store listeners be notified of the actual tile size.
+
+The proposal is to move this configuartion setting back to `FileBlobStoreConfig`, and have `FileBlobStore` perform the padding to whole block size before calling the `BlobStoreListener`s, relievign the disk quota module from performing such padding to file system block size.
 
 ## Configuration UI
 
 
 ## ArcGISCacheLayer
-
 
 
