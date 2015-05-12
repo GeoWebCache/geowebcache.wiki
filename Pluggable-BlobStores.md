@@ -261,3 +261,17 @@ Declare the needed changes in `geowebcache.xsd`:
   </xs:element>
 ...
 ````
+
+
+## Additional considerations
+
+## DiskQuota "disk block size"
+
+
+## Configuration UI
+
+
+## ArcGISCacheLayer
+
+
+
