@@ -109,6 +109,7 @@ public abstract class BlobStoreConfig {
 	 */
 	public abstract BlobStore createInstance() throws StorageException;
 }
+
 ````
 And have concrete config beans for each kind of blob store:
 
