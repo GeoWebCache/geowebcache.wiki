@@ -13,6 +13,12 @@ This proposal aims to incorporate the following enhancements while maintaining b
 * Allow for different storage mechanisms to coexist;
 * Allow to chose which "blob store" to save tiles to on a per "tile layer" basis.
 
+## Status
+
+## Status
+
+[[full set of changes|https://github.com/groldan/geowebcache/compare/master...pluggable_blobstores]]
+
 ## Strategy
 
 Given `BlobStore` is an interface, we can obviously create implementations that store tiles in a different format and/or storage backend. Problem is GWC is designed to work with only one, defined in the Spring configuration. The easiest path forward to have multiple BlobStores coexisting is to keep that assumption but use a composite blob store instead, that merely multiplexes tile operations to the actual blobstores configured in the `geowebcache.xml` configuration file. This gives the flexibility necessary for the administrator to easily configure several blob stores without messing with the spring configuration.
