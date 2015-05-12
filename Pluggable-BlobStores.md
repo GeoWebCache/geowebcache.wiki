@@ -32,6 +32,8 @@ With this in place, the only missing piece to glue everything together is `TileL
 
 ## Changes
 
+### API
+
 Add `getBlobStoreId():String` method to `TileLayer`, allow it to return `null`, meaning its tiles are handled by the default blob store.
 ````
 /**
@@ -41,4 +43,57 @@ Add `getBlobStoreId():String` method to `TileLayer`, allow it to return `null`, 
 public String getBlobStoreId();
 ````
 
+### Implementation
+
+Decouple blob store configuration from application components weaving, defining a base bean class for blob store configuration and delegating blob store construction to a factory method:
+
+````
+public abstract class BlobStoreConfig {
+	/**
+	 * @return the unique identifier for the blob store; which
+	 *         {@link TileLayer#getBlobStoreId()} refers to.
+	 */
+	public String getId();
+	/**
+	 * @return whether the blob store is enabled ({@code true}) or not.
+	 */
+	public boolean isEnabled();
+	/**
+	 * Sets whether the blob store is enabled ({@code true}) or not.
+	 */
+	public void setEnabled(boolean enabled);
+	/**
+	 * @return whether the blob store defined by these settings is the default
+	 *         one (i.e. the one used when
+	 *         {@code TileLayer#getBlobStoreId() == null}, and hence used to
+	 *         preserve backwards compatibility).
+	 */
+	public boolean isDefault();
+	/**
+	 * Sets whether the blob store defined by these settings is the default one
+	 * (i.e. the one used when {@code TileLayer#getBlobStoreId() == null}, and
+	 * hence used to preserve backwards compatibility).
+	 */
+	public void setDefault(boolean def);
+	/**
+	 * Factory method for this class of blobstore, configured as per this
+	 * configuration object properties.
+	 * <p>
+	 * May only be called if {@link #isEnabled() == true}.
+	 * 
+	 * @throws StorageException
+	 *             if the blob store can't be created with this configuration
+	 *             settings
+	 * @throws IllegalStateException
+	 *             if {@link #isEnabled() isEnabled() == false} or
+	 *             {@link #getId() getId() == null}
+	 */
+	public abstract BlobStore createInstance() throws StorageException;
+}
+
+````
+
+Introduce `CompositeBlobStore`, a `BlobStore` implementation that 
+
+### Configuration
 
