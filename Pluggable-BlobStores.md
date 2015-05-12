@@ -10,9 +10,16 @@ This proposal aims to incorporate the following enhancements while maintaining b
 * Decouple the location of the cache directory and the `geowebcache.xml` configuration file;
 * Allow for multiple cache base directories;
 * Allow for alternate storage mechanisms than the current `FileBlobStore`;
-* Allow for different storage mechanisms to cohexist;
+* Allow for different storage mechanisms to coexist;
 * Allow to chose which "blob store" to save tiles to on a per "tile layer" basis.
 
+## Strategy
+
+Given `BlobStore` is an interface, we can obviously create implementations that store tiles in a different format and/or storage backend. Problem is GWC is designed to work with only one, defined in the Spring configuration. The easiest path forward to have multiple BlobStores coexisting is to keep that assumption but use a composite blob store instead that merely multiplexes tile operations to the actual blobstores configured in the `geowebcache.xml` configuration file. This gives the flexibility necessary for the administrator to easily configure several blob stores without messing with the spring configuration.
+
+To do so, instead of messing with the `BlobStore` API, we'll define a base configuration bean that defines the basic properties (unique id, enabled flag, etc) of a blob store, and concrete subclasses specialized in configuring and creating instances of different blob store types.
+
+With this in place, the only missing piece to glue everything together is `TileLayer`'s ability to define which blob store its tiles shall be stored to, so adding a `blobStoreId` property to TileLayer. This property can be undefined (i.e. `null`), meaning the "default" blob store shall be used instead. The "deafult" blob store is by default the same `FileBlobStore` than for versions prior to 1.8, and created automatically following the same cache directory lookup mechanism. But it can also be overridden by configuring a blob store in `geowebcache.xml` and settings its boolean `default` flag to true.
 
 
 
