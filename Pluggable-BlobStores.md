@@ -122,6 +122,55 @@ public String getBaseDirectory() {
 }
 ````
 
-Introduce `CompositeBlobStore`, a `BlobStore` implementation that rece
+Introduce `CompositeBlobStore`, a `BlobStore` implementation that receives the list of configured blob stores from the `XMLConfiguration` and multiplexes tile operations to the blob store configured for each layer, or the default blob store if the layer has no explicit store id. Let the default blob store be created following the legacy cache location lookup mechanism in case no configured blob store is explicitly set as the default one.
+
+````
+public class CompositeBlobStore implements BlobStore {
+    private Map<String, LiveStore> blobStores = new ConcurrentHashMap<>();
+    private TileLayerDispatcher layers;
+    private DefaultStorageFinder defaultStorageFinder;
+
+    static final class LiveStore {
+        private BlobStoreConfig config;
+
+        private BlobStore liveInstance;
+
+        public LiveStore(BlobStoreConfig config, @Nullable BlobStore store) {
+            Preconditions.checkArgument((config.isEnabled() && store != null)
+                    || !config.isEnabled());
+            this.config = config;
+            this.liveInstance = store;
+        }
+    }
+
+    /**
+     * Create a composite blob store that multiplexes tile operations to configured blobstores based
+     * on {@link BlobStoreConfig#getId() blobstore id} and TileLayers
+     * {@link TileLayer#getBlobStoreId() BlobStoreId} matches.
+     * 
+     * @param layers used to get the layer's {@link TileLayer#getBlobStoreId() blobstore id}
+     * @param defaultStorageFinder to resolve the location of the cache directory for the legacy
+     *        blob store when no {@link BlobStoreConfig#isDefault() default blob store} is given
+     * @param configuration the configuration as read from {@code geowebcache.xml} containing the
+     *        configured {@link XMLConfiguration#getBlobStores() blob stores}
+     * @throws ConfigurationException if there's a configuration error like a store confing having
+     *         no id, or two store configs having the same id, or more than one store config being
+     *         marked as the default one, or the default store is not
+     *         {@link BlobStoreConfig#isEnabled() enabled}
+     * @throws StorageException if the live {@code BlobStore} instance can't be
+     *         {@link BlobStoreConfig#createInstance() created} of an enabled
+     *         {@link BlobStoreConfig}
+     */
+    public CompositeBlobStore(TileLayerDispatcher layers,
+            DefaultStorageFinder defaultStorageFinder, XMLConfiguration configuration)
+            throws StorageException, ConfigurationException {
+
+        this.layers = layers;
+        this.defaultStorageFinder = defaultStorageFinder;
+        this.blobStores = loadBlobStores(configuration.getBlobStores());
+    }
+...
+}
+````
 
 ### Configuration
