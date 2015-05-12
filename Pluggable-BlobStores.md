@@ -62,6 +62,8 @@ public class XMLConfiguration implements Configuration {
     }
  ...
 }
+````
+
 ### Implementation
 
 Decouple blob store configuration from application components weaving, defining a base bean class for blob store configuration and delegating blob store construction to a factory method:
