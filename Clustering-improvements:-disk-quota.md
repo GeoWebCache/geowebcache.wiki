@@ -21,6 +21,10 @@ In order to have a pluggable system with multiple implementations the following 
 * have a `gwc-diskquota-jdbc` module with the code common to all relationa database oriented implementations  of the disk quota subsystem
 * have a `gwc-diskquota-oracle` and a `gwc-diskquota-postgres` couple of modules providing the specific implementation details for the Oracle and PostgreSQL databases respectively
 
+## Status
+
+[full set of changes|https://github.com/groldan/geowebcache/compare/master...pluggable_blobstores]
+
 ## Implementation
 
 The JDBC database based disk quota system will follow the core/dialect pattern already successfully used in GeoTools JDBC data stores, where a core module provides all the core functionality while the database specific code (if any) is contained in a `Dialect` class hierarchy, with one subclass per target database.
