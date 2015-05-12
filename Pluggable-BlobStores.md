@@ -15,9 +15,11 @@ This proposal aims to incorporate the following enhancements while maintaining b
 
 ## Status
 
-## Status
+Work is being conducted on groldan's [[pluggable_blobstores|https://github.com/groldan/geowebcache/tree/pluggable_blobstores]] branch.
 
-[[full set of changes|https://github.com/groldan/geowebcache/compare/master...pluggable_blobstores]]
+Code is almost complete pending more unit tests for the new functionality and documentation.
+
+See the [[full set of changes|https://github.com/groldan/geowebcache/compare/master...pluggable_blobstores]].
 
 ## Strategy
 
