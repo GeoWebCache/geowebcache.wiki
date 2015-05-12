@@ -36,13 +36,32 @@ With this in place, the only missing piece to glue everything together is `TileL
 
 Add `getBlobStoreId():String` method to `TileLayer`, allow it to return `null`, meaning its tiles are handled by the default blob store.
 ````
+public abstract class TileLayer{
 /**
  * @return the identifier for the blob store that manages this layer tiles,
  *         or {@code null} if the default blob store shall be used
  */
 public String getBlobStoreId();
+...
+}
 ````
 
+````
+public class GeoWebCacheConfiguration {
+    private List<BlobStoreConfig> blobStores;
+ ...
+    public List<? extends BlobStoreConfig> getBlobStores(){
+    	return blobStores;
+    }
+ ...
+}
+
+public class XMLConfiguration implements Configuration {
+    public List<? extends BlobStoreConfig> getBlobStores() {
+        return gwcConfig.getBlobStores();
+    }
+ ...
+}
 ### Implementation
 
 Decouple blob store configuration from application components weaving, defining a base bean class for blob store configuration and delegating blob store construction to a factory method:
@@ -90,10 +109,16 @@ public abstract class BlobStoreConfig {
 	 */
 	public abstract BlobStore createInstance() throws StorageException;
 }
+````
+And have concrete config beans for each kind of blob store:
 
 ````
+public class FileBlobStoreConfig extends BlobStoreConfig {
+public String getBaseDirectory() {
+ ...
+}
+````
 
-Introduce `CompositeBlobStore`, a `BlobStore` implementation that 
+Introduce `CompositeBlobStore`, a `BlobStore` implementation that rece
 
 ### Configuration
-
