@@ -15,11 +15,7 @@ This proposal aims to incorporate the following enhancements while maintaining b
 
 ## Status
 
-Work is being conducted on groldan's [[pluggable_blobstores|https://github.com/groldan/geowebcache/tree/pluggable_blobstores]] branch.
-
-Code is almost complete pending more unit tests for the new functionality and documentation.
-
-See the [[full set of changes|https://github.com/groldan/geowebcache/compare/master...pluggable_blobstores]].
+Pull request ready for review: <https://github.com/GeoWebCache/geowebcache/pull/337>
 
 ## Strategy
 
@@ -289,7 +285,6 @@ This will be accomplished once this proposal is accepted.
 Instead, `ArcGISCacheLayer` bypasses the blob store and accesses the the tiles on disk directly at `getTile(final ConveyorTile tile)`, and doesn't support seeding.
 
 Although outside the scope of this proposal, it'd be good to think in the future of creating an `BlobStore` specialized in reading and writing from and to an ArcGIS cache, hence decoupling the tile origin from the storage, meaning we could save tiles obtained from WMS or GeoServer to an arcgis cache instead of it having to be pre-generated in ArcGIS Server and served read-only by GWC.
-
 
 
 
