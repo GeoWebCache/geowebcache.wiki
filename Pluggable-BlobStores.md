@@ -15,7 +15,8 @@ This proposal aims to incorporate the following enhancements while maintaining b
 
 ## Status
 
-Pull request ready for review: <https://github.com/GeoWebCache/geowebcache/pull/337>
+Pull request ready for review: <https://github.com/GeoWebCache/geowebcache/pull/337>.
+User documentation included in this commit: <https://github.com/groldan/geowebcache/commit/b3562231b73a9b1e0e3057c8ea08e715129e35d0>
 
 ## Strategy
 
@@ -285,6 +286,5 @@ This will be accomplished once this proposal is accepted.
 Instead, `ArcGISCacheLayer` bypasses the blob store and accesses the the tiles on disk directly at `getTile(final ConveyorTile tile)`, and doesn't support seeding.
 
 Although outside the scope of this proposal, it'd be good to think in the future of creating an `BlobStore` specialized in reading and writing from and to an ArcGIS cache, hence decoupling the tile origin from the storage, meaning we could save tiles obtained from WMS or GeoServer to an arcgis cache instead of it having to be pre-generated in ArcGIS Server and served read-only by GWC.
-
 
 
