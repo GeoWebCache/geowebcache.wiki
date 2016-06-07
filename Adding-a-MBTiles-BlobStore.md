@@ -75,7 +75,6 @@ The extra dependencies added by this module will be:
 * ecore-2.6.1.jar
 * gt-data-16-SNAPSHOT.jar
 * gt-epsg-hsql-16-SNAPSHOT.jar
-* gt-geopkg-16-SNAPSHOT.jar
 * gt-graph-16-SNAPSHOT.jar
 * gt-jdbc-16-SNAPSHOT.jar
 * gt-mbtiles-16-SNAPSHOT.jar
