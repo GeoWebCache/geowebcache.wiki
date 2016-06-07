@@ -16,7 +16,7 @@ We can rely on GeoTools `gt-mbtiles` module for reading and writing MBTiles file
 
 #SQLitle
 
-[SQLitle](https://www.sqlite.org/) database files cannot be managed as simple files. When connections to an SQLite database are open we should not delete, move or switch the associated file. Databases files can be filled with "[empty space](https://www.sqlite.org/lang_vacuum.html)" after deleting an huge amount of data or can become fragmented after frequent inserts, updates or delete operations. 
+SQLitle database files cannot be managed as simple files. When connections to an SQLite database are open we should not delete, move or switch the associated file. Databases files can be filled with "[empty space](https://www.sqlite.org/lang_vacuum.html)" after deleting an huge amount of data or can become fragmented after frequent inserts, updates or delete operations. 
 
 SQLite documentation warns us against putting databases files on a shared file systems (NFS) if multiple process need access to it (which is our case). Using SQLitle based blob stores with a shared storage can lead to unexpected problems.
 
