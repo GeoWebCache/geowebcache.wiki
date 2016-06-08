@@ -4,7 +4,7 @@ The main goal of this work is to implement a blob store for [MBTiles](https://gi
 
 #MBTiles
 
-MBTiles is a specification that describe how to store tiles in an [SQLitle](https://www.sqlite.org/) database.
+MBTiles is a specification that describe how to store tiles in an SQLitle database.
 
 The MBTiles specification as some limitations that we should be aware of:
 
